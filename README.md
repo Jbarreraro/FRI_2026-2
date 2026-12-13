@@ -23,7 +23,7 @@ La [celda simulada en RobotStudio][station] utiliza un ABB IRB 460 con una pinza
 
 1. Abrir la [estación de RobotStudio][station] y conectar el controlador virtual `IRB460_110_240`.
 2. Verificar la herramienta `Gripper` y los sistemas de referencia `Conveyor_Bultos` y `Conveyor_Pallets` definidos en [CalibData.mod][calib]. En ambos, el eje Z positivo apunta hacia abajo.
-3. Comprobar que `TotalLayers` tenga el valor deseado y que las zonas de recogida y paletizado estén libres. Al reiniciar la celda, un pulso de `MainReset` restablece las memorias de ambas bandas.
+3. Comprobar que `TotalLayers` tenga el valor deseado y que las zonas de recogida y paletizado estén libres. Al reiniciar la celda, un pulso de `MainReset` habilita el avance de ambas bandas.
 4. Iniciar la simulación con `Play` y dar un pulso de `MainStart` para generar la primera estiba y el primer paquete.
 
 > El **controlador virtual** usa `TotalLayers = 6`, búsqueda a 100 mm/s y un pulso inicial de `LocalReset`. La copia exportada en [Module1.mod][rapid] conserva una capa de prueba y búsqueda a 300 mm/s. `LocalReset` aparece en el autoguardado de la estación. La estación guardada (`.rsstnx`) aún carece de ese enlace y [EIO.cfg][eio] omite la señal.
@@ -52,40 +52,47 @@ El [ensamble](Gripper.SLDASM) incluye el [acople](Acople.SLDPRT) y los [dedos](D
 
 ### Smart Components
 
-#### Alimentación y evacuación con `Conveyors`
+#### Alimentación y salida de material (`Conveyors`)
 
-- Para alimentar los **paquetes**, la compuerta OR `LogicGate_6` activa `Source` con `NewSugarPack` para el primer paquete y con `NewPack.SensorOut` para los siguientes. Cada activación crea una copia dinámica de `Bulto_400x600x200`. El sensor `PackIn` detecta su llegada al punto de recogida.
-- `Pallet_source` genera las **estibas** una a una y `Pallet_in` detecta su llegada. A la salida, `VolumeSensor_2` identifica los paquetes que elimina `Sink`. `Pallet_Out` identifica la estiba que elimina `Sink_2`. El pulso `Sink_2.Executed` activa nuevamente `Pallet_source`.
+Las dos bandas avanzan a **200 mm/s** y se detienen de forma independiente. La lógica de control conserva el estado de cada banda hasta que el robot autoriza el avance. Así, la estiba permanece inmóvil mientras la otra banda entrega los paquetes uno a uno.
 
-Cada banda usa dos memorias SR. La señal `Executed` de la fuente activa la primera. Una compuerta AND combina su salida con la detección en destino y activa la memoria de parada. La salida inversa `InvOutput` de esta última controla `SurfaceVelocityEnabled`. La orden de avance reinicia ambas memorias y habilita la velocidad de **200 mm/s**.
+**Banda de paquetes**
 
-| Banda | Memoria de recepción | Compuerta AND | Memoria de parada | Control de velocidad |
-| --- | --- | --- | --- | --- |
-| Paquetes | `LogicSRLatch_4` | `LogicGate_5` | `LogicSRLatch_5` | `PhysicsControl_2` |
-| Estibas | `LogicSRLatch_3` | `LogicGate_4` | `LogicSRLatch_2` | `PhysicsControl` |
+1. Al iniciar el ciclo, la fuente genera el primer paquete. Cada vez que un paquete pasa por el sensor intermedio (`NewPack`), la fuente crea el siguiente en la entrada de la banda.
+2. El sensor de recogida (`PackIn`) **detiene la banda** cuando el paquete llega al punto de toma y avisa al robot de que está disponible.
+3. Cuando el robot eleva la carga hasta la altura de transporte, la banda vuelve a avanzar. El siguiente paquete se acerca al punto de toma mientras el robot deposita el anterior.
 
-> *Insertar aquí el diagrama de `Conveyors` con las dos ramas de control y los sensores de salida.*
+**Banda de estibas**
 
-#### Agarre y liberación con `Pick&Place`
+1. Al arrancar, la fuente coloca una estiba vacía en la banda. El sensor de posición (`Pallet_in`) **detiene la banda** cuando la estiba llega a la zona de paletizado.
+2. La estiba permanece en posición durante la formación de las seis capas. Tras colocar el último paquete, el robot vuelve a su posición de inicio y autoriza la salida de la estiba completa.
+3. En la salida, un sensor de volumen identifica los paquetes y otro sensor (`Pallet_Out`) detecta la estiba. Cada sensor activa un componente de eliminación (`Sink`) que retira de la simulación los objetos detectados. Al retirar la estiba, la fuente genera la siguiente y el ciclo se repite.
 
-El sensor `GripperSensor` está unido al eslabón fijo `L1`. Su propiedad `SensedPart` identifica el paquete para `Attacher` y `Detacher`. Cuando `SensorOut` se activa, `JointMover` cierra las mordazas a 45° y `Attacher` acopla el paquete a la pinza. La entrada `Pack_Realease` activa `Detacher` y libera la carga en su posición actual. Cuando el sensor queda libre, `LogicGate_7` invierte la señal y `JointMover_2` abre las mordazas a 0°.
+> *Insertar aquí una vista de las bandas con los sensores de alimentación, recogida, posicionamiento y salida.*
 
-> *Insertar aquí el diagrama de `Pick&Place` con las conexiones de `SensorOut` y `SensedPart`.*
+#### Agarre y liberación del paquete (`Pick&Place`)
 
-#### Señales de la estación y de los Smart Components
+Durante el descenso, el sensor de la pinza (`GripperSensor`) detecta el paquete y envía al robot la señal para detener la búsqueda. La misma detección inicia el cierre de las mordazas a 45° y acopla el paquete a la pinza (`Attacher`) para que acompañe al robot durante el traslado.
 
-**Station Logic** enlaza la estación y el controlador virtual con las entradas y salidas de cada Smart Component.
+En el punto de descarga, el robot ordena desacoplar el paquete (`Detacher`). El paquete cae sobre la estiba o la capa anterior. Cuando el sensor deja de detectarlo, las mordazas vuelven a la posición abierta de 0° para la siguiente recogida.
 
-| Componente | Dirección | Señal | Conexión |
-| --- | --- | --- | --- |
-| `Conveyors` | Entrada | `New_pallet` y `NewSugarPack` | `MainStart` de la estación inicia la alimentación. |
-| `Conveyors` | Entrada | `MovePackConveyor` | `PackPicked` reanuda la banda de paquetes. |
-| `Conveyors` | Entrada | `Move_Conveyor` | `NextPallet` libera la estiba completa. |
-| `Conveyors` | Entrada | `MovePackConveyor` y `Move_Conveyor` | Ambas reciben el reinicio desde `MainReset` de la estación o `LocalReset` del controlador. |
-| `Conveyors` | Salida | `PackArrive` | Transmite el nivel de `PackIn.SensorOut` a `LocalStart`. |
-| `Conveyors` | Salida | `PalletArrive` | Transmite la parada memorizada en `LogicSRLatch_2.Output` a `PalletIn`. |
-| `Pick&Place` | Entrada | `Pack_Realease` | `Pack_Release` ordena soltar el paquete. |
-| `Pick&Place` | Salida | `DO_GripperSensor` | Transmite `GripperSensor.SensorOut` a `DI_GripperSensor`. |
+> *Insertar aquí una vista de la pinza con el sensor y el paquete durante el agarre y la liberación.*
+
+#### Señales de la lógica de estación
+
+En **Station Logic**, los Smart Components informan al controlador cuándo hay una estiba o un paquete en posición. El controlador utiliza estas señales para coordinar los movimientos del robot con el avance de las bandas.
+
+| Origen | Destino | Función en el ciclo |
+| --- | --- | --- |
+| Estación · `MainStart` | `Conveyors` · `New_pallet` y `NewSugarPack` | Genera la primera estiba vacía y el primer paquete. A partir de ahí, la alimentación continúa automáticamente. |
+| Estación · `MainReset` | `Conveyors` · `Move_Conveyor` y `MovePackConveyor` | Permite al operario liberar ambas bandas si quedaron detenidas al reiniciar la simulación. |
+| Controlador · `LocalReset` | `Conveyors` · `Move_Conveyor` y `MovePackConveyor` | Al arrancar RAPID, habilita ambas bandas después del movimiento inicial del robot. Este enlace figura en el autoguardado. |
+| `Conveyors` · `PalletArrive` | Controlador · `PalletIn` | Indica que la banda se detuvo con la estiba en posición. El robot puede iniciar la primera capa. La señal se desactiva al autorizar la salida. |
+| `Conveyors` · `PackArrive` | Controlador · `LocalStart` | Permanece activa mientras hay un paquete en el punto de toma. Si el paquete sigue en tránsito, el robot espera antes de descender. |
+| `Pick&Place` · `DO_GripperSensor` | Controlador · `DI_GripperSensor` | Detiene el descenso a la altura en que la pinza detecta el paquete para iniciar el agarre. |
+| Controlador · `PackPicked` | `Conveyors` · `MovePackConveyor` | Una vez despejada la zona de recogida, permite acercar el siguiente paquete sin esperar a que termine la descarga. |
+| Controlador · `Pack_Release` | `Pick&Place` · `Pack_Realease` | Suelta el paquete sobre la posición asignada en la capa para que el robot pueda retirar la pinza vacía. |
+| Controlador · `NextPallet` | `Conveyors` · `Move_Conveyor` | Una vez completa la estiba y retirado el robot, pone en marcha la banda para despejar la zona de paletizado y recibir la siguiente estiba. |
 
 ### Descripción de la rutina
 
