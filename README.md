@@ -67,7 +67,7 @@ El [ensamble](Gripper.SLDASM) incluye el [acople](Acople.SLDPRT) y los [dedos](D
 
 ### *Smart Components*
 
-#### Alimentación y salida de material (*Conveyors*)
+### Alimentación y salida de material (*Conveyors*)
 
 La banda de bultos de azúcar avanza a 300 mm/s y la de estibas a 200 mm/s. La lógica de control mantiene cada banda detenida hasta que el robot autoriza su avance. Así, la estiba permanece en posición mientras la otra banda entrega los bultos de azúcar uno a uno.
 
@@ -94,7 +94,7 @@ La banda de bultos de azúcar avanza a 300 mm/s y la de estibas a 200 mm/s. La l
   </tr>
 </table>
 
-#### Agarre y liberación del bulto de azúcar (*Pick&Place*)
+### Agarre y liberación del bulto de azúcar (*Pick&Place*)
 
 Durante el descenso, el sensor de la pinza (*GripperSensor*) detecta el bulto de azúcar y envía al robot la señal para detener la búsqueda. La misma detección inicia el cierre de las mordazas a 45° y acopla la carga a la pinza (*Attacher*) para que acompañe al robot durante el traslado.
 
@@ -105,7 +105,7 @@ En el punto de descarga, el robot ordena desacoplar el bulto de azúcar (*Detach
   <em>Figura 7. Sujeción del bulto de azúcar durante el traslado hacia la estiba.</em>
 </p>
 
-#### Señales de la lógica de estación
+### Señales de la lógica de estación
 
 En *Station Logic*, los *Smart Components* informan al controlador cuándo hay una estiba o un bulto de azúcar en posición. El controlador utiliza estas señales para coordinar los movimientos del robot con el avance de las bandas.
 
@@ -123,7 +123,7 @@ En *Station Logic*, los *Smart Components* informan al controlador cuándo hay u
 
 ### Descripción de la rutina
 
-#### Flujo de trabajo general
+### Flujo de trabajo general
 
 1. El robot va a la posición de inicio y espera la llegada de una estiba vacía.
 2. Cuando llega un bulto de azúcar al punto de recogida, el robot desciende hasta detectarlo, lo sujeta y lo eleva.
@@ -136,7 +136,7 @@ En *Station Logic*, los *Smart Components* informan al controlador cuándo hay u
   <em>Figura 8. Fin del ciclo de paletizado con 30 bultos de azúcar distribuidos en seis capas.</em>
 </p>
 
-#### Descripción del código *RAPID* y funciones auxiliares
+### Descripción del código *RAPID* y funciones auxiliares
 
 | Rutina | Función |
 | --- | --- |
@@ -149,7 +149,7 @@ En *Station Logic*, los *Smart Components* informan al controlador cuándo hay u
 
 ##### Señales digitales del controlador
 
-Las señales digitales se configuran en [*EIO.cfg*][eio]. El controlador lee las entradas (DI) y envía pulsos a través de las salidas (DO).
+Para la ejecución de la rutina se utilizaron las señales que se muestran a continuación.
 
 | Tipo | Señal | Uso en *RAPID* |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ Las señales digitales se configuran en [*EIO.cfg*][eio]. El controlador lee las
 | DO | *Pack_Release* | Pulso de 0,3 s en la posición de descarga. |
 | DO | *NextPallet* | Pulso de 0,3 s después de completar la última capa y volver a *HomeOff*. |
 
-#### Cálculo de los offsets a partir de una posición enseñada
+### Cálculo de los offsets a partir de una posición enseñada
 
 Para ubicar los 30 bultos de azúcar basta con enseñar un punto sobre la estiba. A partir de ese punto, el robot calcula los desplazamientos en X e Y necesarios para centrar la pinza en cada posición. El número de capa determina la altura de descarga.
 
@@ -215,33 +215,39 @@ Como la estiba mide 1000 mm en Y, la fila de tres bultos de azúcar pasa de 280 
 
 Por ejemplo, P4 de la segunda capa queda 120 mm en −X, 80 mm en −Y y 200 mm por encima del punto enseñado. Su referencia es [−953, 220, −612] mm. El robot gira la pinza 90° y suelta el bulto de azúcar con el TCP 150 mm más arriba, en [−953, 220, −762] mm.
 
-#### Tiempo de ciclo y comparación con el paletizado manual
+### Tiempo de ciclo y comparación con el paletizado manual
 
-El ciclo completo duró 415 s (6 min 55 s) desde la entrada de la estiba vacía hasta su salida con 30 bultos de azúcar distribuidos en seis capas de cinco.
+El ciclo robotizado duró 415 s (6 min 55 s) desde la entrada de la estiba vacía hasta su salida con 30 bultos de azúcar distribuidos en seis capas de cinco. Como se midió el ciclo completo, los tiempos acumulados de las capas intermedias se estimaron a partir del promedio de 69,17 s por capa (415 s ÷ 6).
 
-El tiempo promedio por capa es de 69,17 s (415 s ÷ 6) e incluye la entrada y la salida de la estiba. Como solo se registró el ciclo completo, los tiempos intermedios se estiman distribuyendo los 415 s por igual entre las seis capas.
+##### Estimación del tiempo de paletizado manual
 
-| Capa | Bultos de azúcar acumulados | Cálculo del tiempo acumulado | Tiempo acumulado (s) |
-| ---: | ---: | ---: | ---: |
-| 1 | 5 | 415 × 1 ÷ 6 | 69,17 |
-| 2 | 10 | 415 × 2 ÷ 6 | 138,33 |
-| 3 | 15 | 415 × 3 ÷ 6 | 207,50 |
-| 4 | 20 | 415 × 4 ÷ 6 | 276,67 |
-| 5 | 25 | 415 × 5 ÷ 6 | 345,83 |
-| 6 | 30 | 415 × 6 ÷ 6 | 415,00 |
+Se tomaron como referencia los tiempos observados en el [video de paletizado manual](https://www.youtube.com/watch?v=Rc_ex-SLkuM). Para la comparación se consideraron los mismos 30 bultos de azúcar y la misma disposición por capas que en la celda robotizada.
 
-##### Comparación con el proceso manual
+En el video se observó que colocar un bulto de azúcar toma aproximadamente 15 s. Por tanto, cada una de las tres primeras capas requiere unos 75 s (5 × 15 s). Después de completar la tercera capa, el operario debe accionar manualmente el elevador antes de iniciar la cuarta, la quinta y la sexta. Cada ajuste añade 25 s, por lo que el tiempo estimado para cada una de las tres últimas capas es de 100 s.
 
-Para comparar ambos procesos, se medirá el tiempo manual desde la entrada de la estiba vacía hasta su salida con los mismos 30 bultos de azúcar.
+| Capa | Bultos de azúcar acumulados | Ajuste del elevador (s) | Tiempo manual por capa (s) | Manual acumulado (s) | Robotizado acumulado (s) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5 | 0 | 75 | 75 | 69,17 |
+| 2 | 10 | 0 | 75 | 150 | 138,33 |
+| 3 | 15 | 0 | 75 | 225 | 207,50 |
+| 4 | 20 | 25 | 100 | 325 | 276,67 |
+| 5 | 25 | 25 | 100 | 425 | 345,83 |
+| 6 | 30 | 25 | 100 | 525 | 415,00 |
 
-| Indicador | Paletizado robotizado | Paletizado manual |
-| --- | ---: | ---: |
-| Tiempo de ciclo por estiba (s) | 415,00 | Por medir |
-| Tiempo promedio por capa (s) | 69,17 | Por calcular |
+El tiempo manual estimado es de 525 s (8 min 45 s). De ese total, 450 s corresponden a la colocación de los 30 bultos de azúcar (30 × 15 s) y 75 s a los tres ajustes del elevador (3 × 25 s).
 
-Para calcular la reducción porcentual, se restan los 415 s del ciclo robotizado al tiempo manual, se divide la diferencia entre el tiempo manual y se multiplica por 100.
+##### Comparación de tiempos
+
+| Indicador | Paletizado manual | Paletizado robotizado | Ahorro estimado |
+| --- | ---: | ---: | ---: |
+| Tiempo por estiba (s) | 525,00 | 415,00 | 110,00 |
+| Tiempo promedio por capa (s) | 87,50 | 69,17 | 18,33 |
+| Tiempo promedio por bulto de azúcar (s) | 17,50 | 13,83 | 3,67 |
+
+El ahorro estimado es de 110 s (1 min 50 s) por estiba, equivalente a una reducción del 20,95 % respecto al proceso manual (110 ÷ 525 × 100).
+
+Los promedios incluyen todas las operaciones consideradas en cada proceso. El ciclo robotizado incluye la entrada y la salida de la estiba. La estimación manual cubre la colocación de los bultos de azúcar y los ajustes del elevador.
 
 [station]: Paletizado_FRI_2026_BARCHAHER/Station/Paletizado_FRI_2026_BARCHAHER.rsstnx
 [rapid]: Paletizado_FRI_2026_BARCHAHER/Controller%20Data/IRB460_110_240/RAPID/TASK1/PROGMOD/Module1.mod
 [calib]: Paletizado_FRI_2026_BARCHAHER/Controller%20Data/IRB460_110_240/RAPID/TASK1/PROGMOD/CalibData.mod
-[eio]: Paletizado_FRI_2026_BARCHAHER/Controller%20Data/IRB460_110_240/SYSPAR/EIO.cfg
