@@ -4239,6 +4239,9 @@
         <ObjectRef ID="3063" />
         <ObjectRef ID="3074" />
         <ObjectRef ID="3081" />
+        <ObjectRef ID="3083" />
+        <ObjectRef ID="3085" />
+        <ObjectRef ID="3087" />
       </Instances>
       <Transform>
         <RowX X="1" Y="0" Z="0" W="0" />
@@ -4299,10 +4302,19 @@
         <ObjectRef ID="3072" />
         <ObjectRef ID="3073" />
         <ObjectRef ID="3080" />
+        <ObjectRef ID="3082" />
+        <ObjectRef ID="3084" />
+        <ObjectRef ID="3086" />
       </Definitions>
       <Textures>
         <Stream StreamType="TextureStream" StreamID="3cbb83cf0a6c4e8c989306cc77d4a5b9" StreamChangeRef="ef3864a347fd4fb0a0d7d0a3ec024b53" />
         <Stream StreamType="TextureStream" StreamID="9c4cc60f4e3b474fbadec50e83e1feac" StreamChangeRef="b473792a1b6e400996e38c0b494bee4b" />
+        <Stream StreamType="TextureStream" StreamID="79ed4e2b769e45178c6a2fc46b1d39c5" StreamChangeRef="282093096ce240a2827636c29ca8e04c" />
+        <Stream StreamType="TextureStream" StreamID="468f6327c1064978bb7834ae11aa8244" StreamChangeRef="232866d4da6a491fa3b30af49ef34caa" />
+        <Stream StreamType="TextureStream" StreamID="b5afea2c4c0c4016b563a22793a59362" StreamChangeRef="613ef2cf52a349d288875cf2985ebcd6" />
+        <Stream StreamType="TextureStream" StreamID="4eec2d7520e44915a48c0d5415b0f707" StreamChangeRef="2ea1d605afe24af4a858f77405249b92" />
+        <Stream StreamType="TextureStream" StreamID="15b96b0510f143bdb34c99231ec2f00a" StreamChangeRef="99eaea88a36e4ece91c67ac7a8c3123d" />
+        <Stream StreamType="TextureStream" StreamID="8547ad13fb7f432482c5589cc503e04d" StreamChangeRef="9fe1ab4693974caaaf01304bd588ecca" />
       </Textures>
     </AssemblyRoot>
     <ControllerSimulationConfiguration ID="1259" Name="" Parent="3" AutoStartProgram="true" AutoStopSimulation="true" ExecutionCycle="1">
@@ -7955,10 +7967,10 @@
       <ComponentType Value="Mechanism" />
       <ClipPlane ID="-1" />
       <JointValues>
-        <Double Value="-1.12765336036682" />
-        <Double Value="0.967359840869904" />
-        <Double Value="1.84033560752869" />
-        <Double Value="-1.12765336036682" />
+        <Double Value="0" />
+        <Double Value="0" />
+        <Double Value="0" />
+        <Double Value="0" />
       </JointValues>
       <CalibFrames />
       <CalibFrameKnownValid />
@@ -8003,8 +8015,8 @@
       <UniqueId Value="{3bbfe5c6-650b-47b2-bee8-95524f672c00}" />
       <Definition ID="18" DocID="1" />
       <Transform>
-        <RowX X="0.428780960723648" Y="-0.903408483312452" Z="0" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
         <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
@@ -8033,10 +8045,10 @@
       <UniqueId Value="{81797d30-35b0-4873-80df-112f2ae03d87}" />
       <Definition ID="19" DocID="1" />
       <Transform>
-        <RowX X="0.243322642047441" Y="-0.512662079577118" Z="-0.823390359447278" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.353054109374396" Y="-0.743857835802359" Z="0.56747538798549" W="0" />
-        <RowT X="-0.213923513354675" Y="0.450720378112065" Z="0.535231017877066" W="1" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8063,10 +8075,10 @@
       <UniqueId Value="{9e4bfae2-da87-4494-84fe-105a2e8f72af}" />
       <Definition ID="20" DocID="1" />
       <Transform>
-        <RowX X="-0.114178958871903" Y="0.240566278611281" Z="-0.963893682387247" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.413299259169458" Y="-0.870789729679918" Z="-0.266287380575859" W="0" />
-        <RowT X="-0.222636787394813" Y="0.469078575901462" Z="1.97873655378873" W="1" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8093,10 +8105,10 @@
       <UniqueId Value="{7bed8bd0-3b17-42a9-9b73-cc43149b529f}" />
       <Definition ID="21" DocID="1" />
       <Transform>
-        <RowX X="0.243322642047443" Y="-0.512662079577123" Z="-0.823390359447274" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.353054109374394" Y="-0.743857835802356" Z="0.567475387985495" W="0" />
-        <RowT X="-0.0709228729869341" Y="0.149429034836699" Z="0.591432347053045" W="1" />
+        <RowX X="1" Y="0" Z="1.04744500833281E-14" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="-1.04744500833281E-14" Y="0" Z="1" W="0" />
+        <RowT X="1.44051437445114E-14" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8123,10 +8135,10 @@
       <UniqueId Value="{1538e6d4-876a-4783-9444-01ca16cf1601}" />
       <Definition ID="22" DocID="1" />
       <Transform>
-        <RowX X="-0.114178958871902" Y="0.240566278611277" Z="-0.963893682387248" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.413299259169459" Y="-0.870789729679919" Z="-0.266287380575855" W="0" />
-        <RowT X="-0.165705120838478" Y="0.349127936187165" Z="1.19083073749825" W="1" />
+        <RowX X="1" Y="0" Z="1.04744500833281E-14" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="-1.04744500833281E-14" Y="0" Z="1" W="0" />
+        <RowT X="1.44051437445114E-14" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8153,10 +8165,10 @@
       <UniqueId Value="{9876d3e9-84d7-49b4-ac3d-7bd730987c39}" />
       <Definition ID="23" DocID="1" />
       <Transform>
-        <RowX X="0.428780960723648" Y="-0.903408483312452" Z="0" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
-        <RowT X="0.333636133358798" Y="-0.702945654833231" Z="-0.408735758353712" W="1" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8183,10 +8195,10 @@
       <UniqueId Value="{c2414e86-ee40-4310-9ed9-9346d5154861}" />
       <Definition ID="24" DocID="1" />
       <Transform>
-        <RowX X="0.243322642047439" Y="-0.512662079577115" Z="-0.82339035944728" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.353054109374397" Y="-0.743857835802361" Z="0.567475387985486" W="0" />
-        <RowT X="-0.31277185356992" Y="0.658986223127889" Z="0.378048145822801" W="1" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8213,10 +8225,10 @@
       <UniqueId Value="{0f309501-9f63-490e-b0d4-98d2949ceb98}" />
       <Definition ID="25" DocID="1" />
       <Transform>
-        <RowX X="0.428780960723648" Y="-0.903408483312452" Z="0" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
-        <RowT X="-0.222897784226645" Y="0.4696284761386" Z="-1.39672678280064" W="1" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8243,10 +8255,10 @@
       <UniqueId Value="{e2e007e3-94b5-4719-9e3e-8bee1ea2bbb1}" />
       <Definition ID="26" DocID="1" />
       <Transform>
-        <RowX X="-0.114178958871905" Y="0.240566278611284" Z="-0.963893682387247" W="0" />
-        <RowY X="0.903408483312452" Y="0.428780960723648" Z="0" W="0" />
-        <RowZ X="0.413299259169458" Y="-0.870789729679917" Z="-0.266287380575862" W="0" />
-        <RowT X="-0.177559797410796" Y="0.374104827335242" Z="2.4444398194084" W="1" />
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8276,7 +8288,7 @@
         <RowX X="1" Y="0" Z="0" W="0" />
         <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
-        <RowT X="-1.08258243833756" Y="-0.890001291246643" Z="-1.39672678280063" W="1" />
+        <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8469,7 +8481,7 @@
     </ForwardKinematicsDH>
     <PartDef ID="2400" Name="L1" Parent="1258">
       <GeoPart StreamType="GeoDataStream" StreamID="734712ec6f5d446cb09f343418a54b99" StreamChangeRef="65b86a802a194be797f7bf5f76ef49a1" />
-      <GfxData StreamType="GfxDataStream" StreamID="786b59088540448891eae07f6c6916bf" StreamChangeRef="2d61b468fc144e7bb46239d7e38ab2b5" />
+      <GfxData StreamType="GfxDataStream" StreamID="34ce7adcf1aa416ea88462dcfa2870cf" StreamChangeRef="8bbd966232a94372a084488e94c868ed" />
       <BoundingBox>
         <Min X="-0.280000152587891" Y="-0.225000411987305" Z="0" />
         <Max X="0.279999847412109" Y="0.224999588012695" Z="0.048" />
@@ -8477,7 +8489,7 @@
     </PartDef>
     <PartDef ID="2401" Name="L2" Parent="1258">
       <GeoPart StreamType="GeoDataStream" StreamID="c664c6f37dbe4fd78654fad9484df263" StreamChangeRef="a930e31b9dbf44278fc7af0e2ee85beb" />
-      <GfxData StreamType="GfxDataStream" StreamID="2e5da5b099db4d9db3186228b3165440" StreamChangeRef="f57d2cd16d0445f496cc1b9395373726" />
+      <GfxData StreamType="GfxDataStream" StreamID="2e5da5b099db4d9db3186228b3165440" StreamChangeRef="31f3faa64f8b4f1d91c77f8bfdec6eac" />
       <BoundingBox>
         <Min X="-0.306000183105469" Y="-0.0106070251464844" Z="3.7384033203125E-07" />
         <Max X="0.218999847412109" Y="0.182899993896484" Z="0.312421447753906" />
@@ -8485,7 +8497,7 @@
     </PartDef>
     <PartDef ID="2402" Name="L3" Parent="1258">
       <GeoPart StreamType="GeoDataStream" StreamID="d4a5c97011a44ed2beb4baffb30b74d8" StreamChangeRef="27443fbb14bd455ebaedf592cc6caafa" />
-      <GfxData StreamType="GfxDataStream" StreamID="69999c4b532d46e19d4878c610bc45b7" StreamChangeRef="9c4fb96406314a3a8229f589c11e5b33" />
+      <GfxData StreamType="GfxDataStream" StreamID="69999c4b532d46e19d4878c610bc45b7" StreamChangeRef="50bee81281e74a12aadc4be62c510605" />
       <BoundingBox>
         <Min X="-0.306000183105469" Y="-0.182900848388672" Z="3.7384033203125E-07" />
         <Max X="0.218999847412109" Y="0.0106061859130859" Z="0.312421447753906" />
@@ -8510,7 +8522,7 @@
         <RowX X="-1" Y="0" Z="0" W="0" />
         <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="-1" W="0" />
-        <RowT X="0.42241756166245" Y="-0.990001291246638" Z="0.839273217199361" W="1" />
+        <RowT X="1.505" Y="-0.0999999999999985" Z="2.236" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8670,7 +8682,7 @@
         <RowX X="1" Y="0" Z="0" W="0" />
         <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
-        <RowT X="-0.3" Y="0" Z="0" W="1" />
+        <RowT X="-3.6" Y="0" Z="0" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -8682,7 +8694,7 @@
       </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
-      <PhysicsSurfaceVelocity Speed="0.2" Enabled="false">
+      <PhysicsSurfaceVelocity Speed="0.2" Enabled="true">
         <Direction X="1" Y="0" Z="0" />
         <ControlPoints />
       </PhysicsSurfaceVelocity>
@@ -8746,7 +8758,7 @@
       </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
-      <PhysicsSurfaceVelocity Speed="0.2" Enabled="false">
+      <PhysicsSurfaceVelocity Speed="0.2" Enabled="true">
         <Direction X="0" Y="1" Z="0" />
         <ControlPoints />
       </PhysicsSurfaceVelocity>
@@ -8871,12 +8883,12 @@
         </Element>
         <Element Key="PackArrive">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="PalletArrive">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
       </SignalValues>
@@ -9187,7 +9199,7 @@
         </Attribute>
         <Attribute Key="&lt;f9d86f70-b630-415c-bebe-591ae83bc39f&gt;SensedPoint">
           <Value>
-            <String Value="[2.24999975585937 0.33935400390625 0.23]" />
+            <String Value="[0 0 0]" />
           </Value>
         </Attribute>
         <Attribute Key="DesignerX">
@@ -9277,7 +9289,7 @@
         </Element>
         <Element Key="SensorOut">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="SensorOutPulse">
@@ -9557,7 +9569,7 @@
         </Element>
         <Element Key="SurfaceVelocityEnabled">
           <Value>
-            <Integer Value="0" />
+            <Integer Value="1" />
           </Value>
         </Element>
         <Element Key="GetProperties">
@@ -9620,12 +9632,12 @@
         </Element>
         <Element Key="Output">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="InvOutput">
           <Value>
-            <Integer Value="0" />
+            <Integer Value="1" />
           </Value>
         </Element>
       </SignalValues>
@@ -9760,12 +9772,12 @@
         </Element>
         <Element Key="InputB">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="Output">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
       </SignalValues>
@@ -10148,7 +10160,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -10195,7 +10210,7 @@
         </Attribute>
         <Attribute Key="&lt;f9d86f70-b630-415c-bebe-591ae83bc39f&gt;SensedPoint">
           <Value>
-            <String Value="[-0.613924926757813 -1.17499755859375 0.33]" />
+            <String Value="[0 0 0]" />
           </Value>
         </Attribute>
         <Attribute Key="DesignerX">
@@ -10290,7 +10305,7 @@
         </Element>
         <Element Key="SensorOut">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="SensorOutPulse">
@@ -10340,7 +10355,7 @@
         </Attribute>
         <Attribute Key="&lt;f9d86f70-b630-415c-bebe-591ae83bc39f&gt;SensedPoint">
           <Value>
-            <String Value="[0.7656357421875 -1.15391174316406 0.33]" />
+            <String Value="[0 0 0]" />
           </Value>
         </Attribute>
         <Attribute Key="DesignerX">
@@ -10430,7 +10445,7 @@
         </Element>
         <Element Key="SensorOut">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="SensorOutPulse">
@@ -10570,12 +10585,12 @@
         </Element>
         <Element Key="InputB">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="Output">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
       </SignalValues>
@@ -10585,7 +10600,7 @@
       <Attributes>
         <Attribute Key="&lt;f9d86f70-b630-415c-bebe-591ae83bc39f&gt;Object">
           <Value>
-            <ObjectRef ID="2412" />
+            <ObjectRef ID="3087" />
           </Value>
         </Attribute>
         <Attribute Key="&lt;f9d86f70-b630-415c-bebe-591ae83bc39f&gt;Behavior">
@@ -10720,12 +10735,12 @@
         </Element>
         <Element Key="Output">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="InvOutput">
           <Value>
-            <Integer Value="0" />
+            <Integer Value="1" />
           </Value>
         </Element>
       </SignalValues>
@@ -10797,12 +10812,12 @@
         </Element>
         <Element Key="InputB">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
         <Element Key="Output">
           <Value>
-            <Integer Value="1" />
+            <Integer Value="0" />
           </Value>
         </Element>
       </SignalValues>
@@ -10843,7 +10858,7 @@
     <PathProcedureDeclaration ID="2474" Name="Home" Parent="1263" ShowName="false" ZoneVisualization="0" ShowSpeeds="false">
       <DeclarationInfo ID="2475" />
       <RoutineCalls>
-        <ObjectRef ID="2945" />
+        <ObjectRef ID="3088" />
       </RoutineCalls>
     </PathProcedureDeclaration>
     <RAPIDDeclarationInfo ID="2475" Name="" Parent="2474" Local="false" EnableSync="true">
@@ -11188,7 +11203,7 @@
         <RowX X="-1" Y="0" Z="0" W="0" />
         <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="-1" W="0" />
-        <RowT X="0.42241756166245" Y="-0.990001291246638" Z="0.779273217199361" W="1" />
+        <RowT X="1.505" Y="-0.0999999999999985" Z="2.176" W="1" />
       </Transform>
       <Source Value="" />
       <SourceFileTime HighPart="0" LowPart="0" />
@@ -11278,7 +11293,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -11838,7 +11856,7 @@
       <RoutineCalls>
         <ObjectRef ID="2868" />
         <ObjectRef ID="2883" />
-        <ObjectRef ID="2898" />
+        <ObjectRef ID="3102" />
         <ObjectRef ID="2732" />
         <ObjectRef ID="2737" />
         <ObjectRef ID="2913" />
@@ -12201,42 +12219,6 @@
     <RoutineArgument ID="2895" Name="WObj" Parent="2884" Value="Conveyor_Pallets" />
     <RoutineArgument ID="2896" Name="Corr" Parent="2884" Enabled="false" />
     <RoutineArgument ID="2897" Name="TLoad" Parent="2884" Enabled="false" />
-    <MoveInstructionCall ID="2898" Name="MoveL" Parent="2674" Thickness="2" Reachable="3">
-      <ArgumentList ID="2899" />
-      <GroupName Value="Move" />
-      <TemplateGroupName Value="Default" />
-      <Color Red="1" Green="1" Blue="0" Alpha="1" />
-    </MoveInstructionCall>
-    <RoutineArgumentList ID="2899" Name="" Parent="2898">
-      <RoutineArguments>
-        <ObjectRef ID="2900" />
-        <ObjectRef ID="2901" />
-        <ObjectRef ID="2902" />
-        <ObjectRef ID="2903" />
-        <ObjectRef ID="2904" />
-        <ObjectRef ID="2905" />
-        <ObjectRef ID="2906" />
-        <ObjectRef ID="2907" />
-        <ObjectRef ID="2908" />
-        <ObjectRef ID="2909" />
-        <ObjectRef ID="2910" />
-        <ObjectRef ID="2911" />
-        <ObjectRef ID="2912" />
-      </RoutineArguments>
-    </RoutineArgumentList>
-    <RoutineArgument ID="2900" Name="Conc" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2901" Name="ToPoint" Parent="2899" Value="Offs(PackPosition,0,0,-ReleaseOffset)" />
-    <RoutineArgument ID="2902" Name="ID" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2903" Name="Speed" Parent="2899" Value="v100" />
-    <RoutineArgument ID="2904" Name="V" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2905" Name="T" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2906" Name="Zone" Parent="2899" Value="fine" />
-    <RoutineArgument ID="2907" Name="Z" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2908" Name="Inpos" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2909" Name="Tool" Parent="2899" Value="Gripper" />
-    <RoutineArgument ID="2910" Name="WObj" Parent="2899" Value="Conveyor_Pallets" />
-    <RoutineArgument ID="2911" Name="Corr" Parent="2899" Enabled="false" />
-    <RoutineArgument ID="2912" Name="TLoad" Parent="2899" Enabled="false" />
     <MoveInstructionCall ID="2913" Name="MoveL" Parent="2674" Thickness="2" Reachable="3">
       <ArgumentList ID="2914" />
       <GroupName Value="Move" />
@@ -12280,40 +12262,6 @@
       <TaskName Value="" />
       <ModuleName Value="Module1" />
     </RAPIDDeclarationInfo>
-    <MoveInstructionCall ID="2945" Name="MoveJ" Parent="2474" Thickness="2" Reachable="1">
-      <ArgumentList ID="2946" />
-      <GroupName Value="Move" />
-      <TemplateGroupName Value="Default" />
-      <Color Red="1" Green="1" Blue="0" Alpha="1" />
-    </MoveInstructionCall>
-    <RoutineArgumentList ID="2946" Name="" Parent="2945">
-      <RoutineArguments>
-        <ObjectRef ID="2947" />
-        <ObjectRef ID="2948" />
-        <ObjectRef ID="2949" />
-        <ObjectRef ID="2950" />
-        <ObjectRef ID="2951" />
-        <ObjectRef ID="2952" />
-        <ObjectRef ID="2953" />
-        <ObjectRef ID="2954" />
-        <ObjectRef ID="2955" />
-        <ObjectRef ID="2956" />
-        <ObjectRef ID="2957" />
-        <ObjectRef ID="2958" />
-      </RoutineArguments>
-    </RoutineArgumentList>
-    <RoutineArgument ID="2947" Name="Conc" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2948" Name="ToPoint" Parent="2946" Value="HomeOff" />
-    <RoutineArgument ID="2949" Name="ID" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2950" Name="Speed" Parent="2946" Value="v1000" />
-    <RoutineArgument ID="2951" Name="V" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2952" Name="T" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2953" Name="Zone" Parent="2946" Value="z100" />
-    <RoutineArgument ID="2954" Name="Z" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2955" Name="Inpos" Parent="2946" Enabled="false" />
-    <RoutineArgument ID="2956" Name="Tool" Parent="2946" Value="Gripper" />
-    <RoutineArgument ID="2957" Name="WObj" Parent="2946" Value="wobj0" />
-    <RoutineArgument ID="2958" Name="TLoad" Parent="2946" Enabled="false" />
     <DataDeclaration ID="2959" Name="HomeOff" Parent="1263" StorageType="0" DataType="robtarget" IsInline="false" FrameSize="0.075" ShowName="false" Dimension1="0" Dimension2="0" Dimension3="0">
       <Attributes>
         <Attribute Key="ConfigDataAssigned">
@@ -12562,20 +12510,13 @@
     </SmartComponentInstance>
     <PartDef ID="2970" Name="" Parent="1258">
       <GeoPart StreamType="GeoDataStream" StreamID="e5d7a09effab4d7183a61e9215a37a8f" StreamChangeRef="3f1796ed98f44dd4b9983ed22fbc346e" />
-      <GfxData StreamType="GfxDataStream" StreamID="7c13055c7b5349048abd8385bd6dc612" StreamChangeRef="ee6b6edfe5774067939dbd1130b53d24" />
+      <GfxData StreamType="GfxDataStream" StreamID="19dae65861074e99a917fe74c2c08713" StreamChangeRef="a30d3b25dd004929a66d3e192801d366" />
       <BoundingBox>
         <Min X="-0.6" Y="0" Z="0" />
         <Max X="0.4" Y="1" Z="0.8" />
       </BoundingBox>
     </PartDef>
-    <ComponentInstance ID="2971" Name="Pieza_3" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="1">
-      <Attributes>
-        <Attribute Key="HiddenEntities">
-          <Value>
-            <String Value="0" />
-          </Value>
-        </Attribute>
-      </Attributes>
+    <ComponentInstance ID="2971" Name="BaseManipulador" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="1">
       <UniqueId Value="{9af19684-bb43-4af8-8fec-c3db094a707f}" />
       <Definition ID="2970" />
       <Transform>
@@ -12588,7 +12529,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12729,7 +12673,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12749,7 +12696,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12785,7 +12735,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12865,7 +12818,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12885,7 +12841,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12905,7 +12864,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12925,7 +12887,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -12997,7 +12962,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13017,7 +12985,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13037,7 +13008,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13057,7 +13031,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13120,7 +13097,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13140,7 +13120,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13160,7 +13143,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13232,7 +13218,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13252,7 +13241,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13272,7 +13264,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13292,7 +13287,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13373,7 +13371,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13393,7 +13394,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13413,7 +13417,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13433,7 +13440,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13453,7 +13463,10 @@
       <SourceFileTime HighPart="0" LowPart="0" />
       <ComponentType Value="Part" />
       <ClipPlane ID="-1" />
-      <Skeleton />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
       <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
       <PhysicsGeometry UseOriginal="false" />
       <PhysicsSurfaceVelocity Speed="0" Enabled="false">
@@ -13463,17 +13476,83 @@
     </ComponentInstance>
     <PartDef ID="3080" Name="" Parent="1258">
       <GeoPart StreamType="GeoDataStream" StreamID="0d54cf849112461ca6a157a8a4f68ac2" StreamChangeRef="ef38ae214aea45c8aa1bc0e2139e68a9" />
-      <GfxData StreamType="GfxDataStream" StreamID="c1c4a8a787284cd483ba943ad7daa472" StreamChangeRef="5ad8555311d347178dc12a81cc8aa38b" />
+      <GfxData StreamType="GfxDataStream" StreamID="dd619479a6134e53a9e7f390fc2e7d4e" StreamChangeRef="baf3d0abfd584b00968c93f4f51e84f8" />
       <BoundingBox>
-        <Min X="-0.3" Y="-0.2" Z="0" />
-        <Max X="0.3" Y="0.2" Z="0.2" />
+        <Min X="-0.303214111328125" Y="-0.203296691894531" Z="-0.00327670288085938" />
+        <Max X="0.303229553222656" Y="0.205494506835938" Z="0.201098907470703" />
       </BoundingBox>
     </PartDef>
     <ComponentInstance ID="3081" Name="Bulto_400x600x200" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="0">
+      <Attributes>
+        <Attribute Key="GfxObject.Invisible">
+          <Value>
+            <Integer Value="1" />
+          </Value>
+        </Attribute>
+      </Attributes>
       <Definition ID="3080" />
       <Transform>
         <RowX X="0" Y="1" Z="0" W="0" />
         <RowY X="-1" Y="0" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="0" Y="0" Z="0" W="1" />
+      </Transform>
+      <Source Value="" />
+      <SourceFileTime HighPart="0" LowPart="0" />
+      <ComponentType Value="Part" />
+      <ClipPlane ID="-1" />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
+      <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
+      <PhysicsGeometry UseOriginal="false" />
+      <PhysicsSurfaceVelocity Speed="0" Enabled="false">
+        <Direction X="0" Y="0" Z="0" />
+        <ControlPoints />
+      </PhysicsSurfaceVelocity>
+    </ComponentInstance>
+    <PartDef ID="3082" Name="" Parent="1258">
+      <GeoPart StreamType="GeoDataStream" StreamID="6bfc485834b34122bb490a2d0b3b01c1" StreamChangeRef="2c304099bc6d45e48c2ba3033f2814f2" />
+      <GfxData StreamType="GfxDataStream" StreamID="9a4b1750cb1b4b6f9d2f071098bcbd68" StreamChangeRef="8424e9ab34f54d3698b686308b539c4e" />
+      <BoundingBox>
+        <Min X="0.15" Y="2.5" Z="0" />
+        <Max X="1.25" Y="5" Z="0.2" />
+      </BoundingBox>
+    </PartDef>
+    <ComponentInstance ID="3083" Name="Roller Conveyor" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="0">
+      <Definition ID="3082" />
+      <Transform>
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="1.05" Y="0" Z="0" W="1" />
+      </Transform>
+      <Source Value="" />
+      <SourceFileTime HighPart="0" LowPart="0" />
+      <ComponentType Value="Part" />
+      <ClipPlane ID="-1" />
+      <Skeleton />
+      <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
+      <PhysicsGeometry UseOriginal="false" />
+      <PhysicsSurfaceVelocity Speed="0" Enabled="false">
+        <Direction X="0" Y="0" Z="0" />
+        <ControlPoints />
+      </PhysicsSurfaceVelocity>
+    </ComponentInstance>
+    <PartDef ID="3084" Name="" Parent="1258">
+      <GeoPart StreamType="GeoDataStream" StreamID="9da17a4020954abe8f470b39ac4a7720" StreamChangeRef="9392fc9ebf864e83b0121ccc939f7bd7" />
+      <GfxData StreamType="GfxDataStream" StreamID="c8c84c9ff8424718b0b8c7100446861d" StreamChangeRef="00ea542cc2604ee0b56590e86d555eb9" />
+      <BoundingBox>
+        <Min X="1.2" Y="-4" Z="0" />
+        <Max X="2.3" Y="-1.5" Z="0.2" />
+      </BoundingBox>
+    </PartDef>
+    <ComponentInstance ID="3085" Name="Roller Conveyor" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="0">
+      <Definition ID="3084" />
+      <Transform>
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
         <RowZ X="0" Y="0" Z="1" W="0" />
         <RowT X="0" Y="0" Z="0" W="1" />
       </Transform>
@@ -13489,6 +13568,108 @@
         <ControlPoints />
       </PhysicsSurfaceVelocity>
     </ComponentInstance>
+    <PartDef ID="3086" Name="" Parent="1258">
+      <GeoPart StreamType="GeoDataStream" StreamID="378892c2862e4f17956f26271f945ef5" StreamChangeRef="b5ad351232d740d6ab9da72d84180e1c" />
+      <GfxData StreamType="GfxDataStream" StreamID="974b64fc664e49d7a7a3d31192661084" StreamChangeRef="87df7768590345d6bce0c4c08560584b" />
+      <BoundingBox>
+        <Min X="-2" Y="-1.35" Z="0" />
+        <Max X="1.30042797851562" Y="-0.6" Z="0.3" />
+      </BoundingBox>
+    </PartDef>
+    <ComponentInstance ID="3087" Name="Pack" Parent="1258" PickingEnabled="true" Detectable="true" PhysicsMotionControl="1">
+      <UniqueId Value="{ac6bc6c8-5c51-440d-a9a8-2d943be2bd35}" />
+      <Definition ID="3086" />
+      <Transform>
+        <RowX X="1" Y="0" Z="0" W="0" />
+        <RowY X="0" Y="1" Z="0" W="0" />
+        <RowZ X="0" Y="0" Z="1" W="0" />
+        <RowT X="-0.3" Y="0" Z="0" W="1" />
+      </Transform>
+      <Source Value="" />
+      <SourceFileTime HighPart="0" LowPart="0" />
+      <ComponentType Value="Part" />
+      <ClipPlane ID="-1" />
+      <Skeleton>
+        <Bones />
+        <InverseBindMatrices />
+      </Skeleton>
+      <PhysicsMaterial SurfaceViscosity="5E-09" SurfaceRoughness="0.7" SurfaceAdhesion="0" SurfaceAdhesionOverlap="0" Density="7800" Damping="0.05" PoissonsRatio="0.3" Restitution="0.5" YoungsModulus="200000000000" CableDamping="0" CableYoungsModulus="0" />
+      <PhysicsGeometry UseOriginal="false" />
+      <PhysicsSurfaceVelocity Speed="0.2" Enabled="false">
+        <Direction X="1" Y="0" Z="0" />
+        <ControlPoints />
+      </PhysicsSurfaceVelocity>
+    </ComponentInstance>
+    <MoveInstructionCall ID="3088" Name="MoveJ" Parent="2474" Thickness="2" Reachable="1">
+      <ArgumentList ID="3089" />
+      <GroupName Value="Move" />
+      <TemplateGroupName Value="Default" />
+      <Color Red="1" Green="1" Blue="0" Alpha="1" />
+    </MoveInstructionCall>
+    <RoutineArgumentList ID="3089" Name="" Parent="3088">
+      <RoutineArguments>
+        <ObjectRef ID="3090" />
+        <ObjectRef ID="3091" />
+        <ObjectRef ID="3092" />
+        <ObjectRef ID="3093" />
+        <ObjectRef ID="3094" />
+        <ObjectRef ID="3095" />
+        <ObjectRef ID="3096" />
+        <ObjectRef ID="3097" />
+        <ObjectRef ID="3098" />
+        <ObjectRef ID="3099" />
+        <ObjectRef ID="3100" />
+        <ObjectRef ID="3101" />
+      </RoutineArguments>
+    </RoutineArgumentList>
+    <RoutineArgument ID="3090" Name="Conc" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3091" Name="ToPoint" Parent="3089" Value="HomeOff" />
+    <RoutineArgument ID="3092" Name="ID" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3093" Name="Speed" Parent="3089" Value="v1000" />
+    <RoutineArgument ID="3094" Name="V" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3095" Name="T" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3096" Name="Zone" Parent="3089" Value="z1" />
+    <RoutineArgument ID="3097" Name="Z" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3098" Name="Inpos" Parent="3089" Enabled="false" />
+    <RoutineArgument ID="3099" Name="Tool" Parent="3089" Value="Gripper" />
+    <RoutineArgument ID="3100" Name="WObj" Parent="3089" Value="wobj0" />
+    <RoutineArgument ID="3101" Name="TLoad" Parent="3089" Enabled="false" />
+    <MoveInstructionCall ID="3102" Name="MoveL" Parent="2674" Thickness="2" Reachable="3">
+      <ArgumentList ID="3103" />
+      <GroupName Value="Move" />
+      <TemplateGroupName Value="Default" />
+      <Color Red="1" Green="1" Blue="0" Alpha="1" />
+    </MoveInstructionCall>
+    <RoutineArgumentList ID="3103" Name="" Parent="3102">
+      <RoutineArguments>
+        <ObjectRef ID="3104" />
+        <ObjectRef ID="3105" />
+        <ObjectRef ID="3106" />
+        <ObjectRef ID="3107" />
+        <ObjectRef ID="3108" />
+        <ObjectRef ID="3109" />
+        <ObjectRef ID="3110" />
+        <ObjectRef ID="3111" />
+        <ObjectRef ID="3112" />
+        <ObjectRef ID="3113" />
+        <ObjectRef ID="3114" />
+        <ObjectRef ID="3115" />
+        <ObjectRef ID="3116" />
+      </RoutineArguments>
+    </RoutineArgumentList>
+    <RoutineArgument ID="3104" Name="Conc" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3105" Name="ToPoint" Parent="3103" Value="Offs(PackPosition,0,0,-ReleaseOffset)" />
+    <RoutineArgument ID="3106" Name="ID" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3107" Name="Speed" Parent="3103" Value="v300" />
+    <RoutineArgument ID="3108" Name="V" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3109" Name="T" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3110" Name="Zone" Parent="3103" Value="fine" />
+    <RoutineArgument ID="3111" Name="Z" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3112" Name="Inpos" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3113" Name="Tool" Parent="3103" Value="Gripper" />
+    <RoutineArgument ID="3114" Name="WObj" Parent="3103" Value="Conveyor_Pallets" />
+    <RoutineArgument ID="3115" Name="Corr" Parent="3103" Enabled="false" />
+    <RoutineArgument ID="3116" Name="TLoad" Parent="3103" Enabled="false" />
   </Objects>
   <ReferencedDocuments>
     <DocRef ID="1" DocumentType="ComponentLibrary" Location="%ABB.RobotStudio.Models.IRB460%\IRB460_110_240__02.rslib" RelativeLocation="..\..\..\..\..\..\..\..\..\AppData\Local\ABB\DistributionPackages2\ABB.RobotStudio.Models.IRB460-2.3\RobotStudio\LibraryComponents\IRB460_110_240__02.rslib" GUID="{8F958FB5-1A5D-4B2D-BE1F-A3D3D88BF33E}" />

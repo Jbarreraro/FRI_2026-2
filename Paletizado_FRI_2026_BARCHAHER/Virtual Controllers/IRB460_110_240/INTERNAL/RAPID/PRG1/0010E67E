@@ -5,28 +5,30 @@ MODULE Module1
     CONST robtarget Pack1_Approach:=[[-833,300,-412],[0.707106781,0,0,0.707106781],[0,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
     CONST num PacksPerLayer := 5;
     CONST num PackHeight := 200;
-    CONST num ReleaseOffset := 100;
-    VAR num TotalLayers := 1;
+    CONST num ReleaseOffset := 150;
+    VAR num TotalLayers := 6;
     CONST num MinTransportHeight := 1600;
     CONST num TransportClearance := 500;
     CONST num PickupHeight := 800;
     CONST num FirstPackHeight := 612;
-
+    VAR num CompletedPallets := 0;
     VAR num TransportHeight;
     VAR num PickupOffset;
     VAR num PalletOffset;
-    
-    
     VAR num CurrentLayer := 1;
     VAR num CurrentPack := 0;
-
     CONST num PackOffsetX{5} := [20,-400,-820,-120,-760];
     CONST num PackOffsetY{5} := [-20,-20,-20,480,480];
     VAR robtarget PackPosition;
     CONST robtarget HomeOff:=[[1505,-100,2176],[0,0,1,0],[0,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
     
+    
     PROC main()
-        Home;
+       Home;
+       CompletedPallets := 0;
+       PulseDO \PLength:=0.3, LocalReset;
+    WHILE TRUE DO
+        WaitDI PalletIn, 1;
         CurrentLayer := 1;
         CurrentPack := 0;
         WHILE CurrentLayer <= TotalLayers DO
@@ -41,78 +43,40 @@ MODULE Module1
             CurrentLayer := CurrentLayer + 1;
         ENDWHILE
         Home;
-        PulseDO NextPallet;
+        PulseDO \PLength:=0.3, NextPallet;
+        WaitDI PalletIn, 0;
+        CompletedPallets := CompletedPallets + 1;
+    ENDWHILE
+
     ENDPROC
     PROC Home()
-        MoveJ HomeOff,v1000,z100,Gripper\WObj:=wobj0;
+        MoveJ HomeOff,v1000,z1,Gripper\WObj:=wobj0;
     ENDPROC
     PROC Pack_Picking()
         VAR robtarget pDeteccion;
         VAR robtarget Approach_Limit;
-
-    SetDO PackPicked, 0;
-
-    ! Move above pickup station
-    MoveL Offs(Pack_Approach,0,0,-PickupOffset),
-        v1000,fine,Gripper\WObj:=Conveyor_Bultos;
-
-    ! Vertical approach
-    MoveL Pack_Approach,v500,fine,
-        Gripper\WObj:=Conveyor_Bultos;
-
-    Approach_Limit := Offs(Pack_Approach,0,0,400);
-
-    ! Search for package
-    SearchL \Stop,DI_GripperSensor,
-        pDeteccion,Approach_Limit,v50,
-        Gripper\WObj:=Conveyor_Bultos;
-
-    ! Initial lifting
-    MoveL Pack_Approach,v300,fine,
-        Gripper\WObj:=Conveyor_Bultos;
-
-    ! Lift to transport height
-    MoveL Offs(Pack_Approach,0,0,-PickupOffset),
-        v1000,fine,Gripper\WObj:=Conveyor_Bultos;
-
-    PulseDO PackPicked;
-
+        SetDO PackPicked, 0;
+        MoveL Offs(Pack_Approach,0,0,-PickupOffset),v1000,fine,Gripper\WObj:=Conveyor_Bultos;
+        MoveL Pack_Approach,v500,fine,Gripper\WObj:=Conveyor_Bultos;
+        Approach_Limit := Offs(Pack_Approach,0,0,400);
+        SearchL \Stop,DI_GripperSensor,pDeteccion,Approach_Limit,v100,Gripper\WObj:=Conveyor_Bultos;
+        MoveL Pack_Approach,v300,fine,Gripper\WObj:=Conveyor_Bultos;
+        MoveL Offs(Pack_Approach,0,0,-PickupOffset),v1000,fine,Gripper\WObj:=Conveyor_Bultos;
+        PulseDO PackPicked;
     ENDPROC
     PROC Palletizing()
-            PackPosition := GetPackPosition(
-                    CurrentLayer,
-                    CurrentPack + 1);
+        PackPosition := GetPackPosition(CurrentLayer,CurrentPack + 1);
+        MoveL Offs(PackPosition,0,0,-PalletOffset),v1000,fine,Gripper\WObj:=Conveyor_Pallets;
+        MoveL Offs(PackPosition,0,0,-300),v500,fine,Gripper\WObj:=Conveyor_Pallets;
+        MoveL Offs(PackPosition,0,0,-ReleaseOffset),v300,fine,Gripper\WObj:=Conveyor_Pallets;
+        PulseDO \PLength:=0.3, Pack_Release;
+        WaitTime 0.5;
+        MoveL Offs(PackPosition,0,0,-300),v300,fine,Gripper\WObj:=Conveyor_Pallets;
+        MoveL Offs(PackPosition,0,0,-PalletOffset),v1000,fine,Gripper\WObj:=Conveyor_Pallets;
 
-    ! Horizontal transfer and rotation
-    MoveL Offs(PackPosition,0,0,-PalletOffset),
-        v1000,fine,Gripper\WObj:=Conveyor_Pallets;
-
-    ! First vertical approach
-    MoveL Offs(PackPosition,0,0,-300),
-        v500,fine,Gripper\WObj:=Conveyor_Pallets;
-
-    ! Final vertical approach
-    MoveL Offs(PackPosition,0,0,-ReleaseOffset),
-        v100,fine,Gripper\WObj:=Conveyor_Pallets;
-
-    ! Release package
-    PulseDO \PLength:=0.3, Pack_Release;
-
-    WaitTime 0.5;
-
-    ! Initial vertical retraction
-    MoveL Offs(PackPosition,0,0,-300),
-        v300,fine,Gripper\WObj:=Conveyor_Pallets;
-
-    ! Return to transport height
-    MoveL Offs(PackPosition,0,0,-PalletOffset),
-        v1000,fine,Gripper\WObj:=Conveyor_Pallets;
-
-    PulseDO Next_Pack;
 
     ENDPROC
-    FUNC robtarget GetPackPosition(num LayerIndex,
-                               num PackIndex)
+    FUNC robtarget GetPackPosition(num LayerIndex,num PackIndex)
 
     VAR num OffsetX;
     VAR num OffsetY;
@@ -122,25 +86,13 @@ MODULE Module1
     
     OffsetX := PackOffsetX{PackIndex};
     OffsetY := PackOffsetY{PackIndex};
-
-    
     OffsetZ := -(LayerIndex - 1) * PackHeight;
-
-    ! Mirror even layers
     IF (LayerIndex MOD 2) = 0 THEN
         OffsetY := 400 - OffsetY;
     ENDIF
-
-    ! Calculate target position
-    TargetPosition := Offs(Pack1_Approach,
-                           OffsetX,
-                           OffsetY,
-                           OffsetZ);
-
-    ! Rotate packages 4 and 5
+    TargetPosition := Offs(Pack1_Approach,OffsetX,OffsetY, OffsetZ);
     IF PackIndex >= 4 THEN
-        TargetPosition := RelTool(TargetPosition,
-                                  0,0,0\Rz:=90);
+        TargetPosition := RelTool(TargetPosition,0,0,0\Rz:=90);
     ENDIF
 
     RETURN TargetPosition;
@@ -150,17 +102,12 @@ PROC CalculateHeights()
 
     VAR num LayerHeight;
 
-    LayerHeight := FirstPackHeight
-                   + (CurrentLayer - 1) * PackHeight;
-
+    LayerHeight := FirstPackHeight + (CurrentLayer - 1) * PackHeight;
     TransportHeight := LayerHeight + TransportClearance;
-
     IF TransportHeight < MinTransportHeight THEN
         TransportHeight := MinTransportHeight;
     ENDIF
-
     PickupOffset := TransportHeight - PickupHeight;
-
     PalletOffset := TransportHeight - LayerHeight;
 
 ENDPROC

@@ -50,18 +50,16 @@ MODULE Module1
 
     ENDPROC
     PROC Home()
-        MoveJ HomeOff,v1000,z100,Gripper\WObj:=wobj0;
+        MoveJ HomeOff,v1000,z1,Gripper\WObj:=wobj0;
     ENDPROC
     PROC Pack_Picking()
         VAR robtarget pDeteccion;
         VAR robtarget Approach_Limit;
         SetDO PackPicked, 0;
-        MoveL Offs(Pack_Approach,0,0,-PickupOffset),
-        v1000,fine,Gripper\WObj:=Conveyor_Bultos;
+        MoveL Offs(Pack_Approach,0,0,-PickupOffset),v1000,fine,Gripper\WObj:=Conveyor_Bultos;
         MoveL Pack_Approach,v500,fine,Gripper\WObj:=Conveyor_Bultos;
         Approach_Limit := Offs(Pack_Approach,0,0,400);
-        SearchL \Stop,DI_GripperSensor,pDeteccion,Approach_Limit,v50,
-        Gripper\WObj:=Conveyor_Bultos;
+        SearchL \Stop,DI_GripperSensor,pDeteccion,Approach_Limit,v100,Gripper\WObj:=Conveyor_Bultos;
         MoveL Pack_Approach,v300,fine,Gripper\WObj:=Conveyor_Bultos;
         MoveL Offs(Pack_Approach,0,0,-PickupOffset),v1000,fine,Gripper\WObj:=Conveyor_Bultos;
         PulseDO PackPicked;
@@ -70,7 +68,7 @@ MODULE Module1
         PackPosition := GetPackPosition(CurrentLayer,CurrentPack + 1);
         MoveL Offs(PackPosition,0,0,-PalletOffset),v1000,fine,Gripper\WObj:=Conveyor_Pallets;
         MoveL Offs(PackPosition,0,0,-300),v500,fine,Gripper\WObj:=Conveyor_Pallets;
-        MoveL Offs(PackPosition,0,0,-ReleaseOffset),v100,fine,Gripper\WObj:=Conveyor_Pallets;
+        MoveL Offs(PackPosition,0,0,-ReleaseOffset),v300,fine,Gripper\WObj:=Conveyor_Pallets;
         PulseDO \PLength:=0.3, Pack_Release;
         WaitTime 0.5;
         MoveL Offs(PackPosition,0,0,-300),v300,fine,Gripper\WObj:=Conveyor_Pallets;
@@ -94,8 +92,7 @@ MODULE Module1
     ENDIF
     TargetPosition := Offs(Pack1_Approach,OffsetX,OffsetY, OffsetZ);
     IF PackIndex >= 4 THEN
-        TargetPosition := RelTool(TargetPosition,
-                                  0,0,0\Rz:=90);
+        TargetPosition := RelTool(TargetPosition,0,0,0\Rz:=90);
     ENDIF
 
     RETURN TargetPosition;
