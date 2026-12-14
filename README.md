@@ -138,28 +138,47 @@ En *Station Logic*, los *Smart Components* informan al controlador cuándo hay u
 
 ### Descripción del código *RAPID* y funciones auxiliares
 
+En el [paquete V4 de la celda](Paletizado_FRI_2026_BARCHAHER_V4.rspag), *Module1.mod* controla la secuencia de paletizado y *HMI_Datos.mod* declara las variables persistentes que el robot comparte con la HMI. El operario define el número de capas en *N_capas*. Cada capa contiene cinco bultos de azúcar.
+
+Al arrancar, *main()* pulsa *LocalReset*, inicializa la HMI, lleva el robot a *HomeOff* y llama a *EsperarInicio()*. Al salir de esta primera espera, pulsa *StartRoutine* una sola vez para generar la primera estiba y el primer bulto. Reanudar la producción desde la HMI conserva la carga existente.
+
+Durante la producción, *main()* ejecuta un único bucle *WHILE TRUE*. En cada vuelta atiende primero *Reset conteo* y luego *Detener*. Si falta la estiba o el bulto, espera 0,1 s antes de volver a evaluar las órdenes y las entradas. Cuando ambos están en posición, procesa un bulto y registra en *tiempo_ciclo* los segundos transcurridos desde el cálculo de alturas hasta la retirada de la pinza, con una cifra decimal.
+
 | Rutina | Función |
 | --- | --- |
-| *main()* | Organiza tres ciclos anidados para estibas, capas y bultos de azúcar. Incrementa *CurrentPack* tras cada descarga. Al llegar a cinco, lo reinicia e incrementa *CurrentLayer*. Al liberar la estiba, espera que *PalletIn* vuelva a 0 e incrementa *CompletedPallets*. |
+| *main()* | Incrementa *bulto_actual* después de cada descarga. Al completar cinco bultos, lo pone en cero y avanza *capa_actual*. Cuando esta supera *N_capas*, lleva el robot a *HomeOff*, pulsa *NextPallet* y suma una unidad a *estibas* al confirmar la salida. |
 | *Home()* | Ejecuta un movimiento articular *MoveJ* hasta *HomeOff* respecto a *wobj0*. |
 | *CalculateHeights()* | Fija la altura de transporte 500 mm por encima de la referencia de la capa, con un mínimo de 1600 mm sobre el suelo. Calcula *PickupOffset* y *PalletOffset* para mantener el punto central de la herramienta (TCP) a esa altura entre bandas. |
 | *Pack_Picking()* | Desde *Pack_Approach*, ejecuta *SearchL* a 100 mm/s con un recorrido máximo de 400 mm en +Z de *Conveyor_Bultos*. Al detectar el bulto de azúcar, registra *pDeteccion*, eleva la carga y pulsa *PackPicked*. |
 | *Palletizing()* | Llama a *GetPackPosition()* para obtener el destino del siguiente bulto de azúcar en la capa actual. Con *MoveL* lleva el TCP a 300 mm sobre el destino y luego a 150 mm (*ReleaseOffset*). Pulsa *Pack_Release* durante 0,3 s, espera 0,5 s y se retira. |
-| *GetPackPosition()* | Calcula la posición y la orientación de la pinza a partir del número de capa y del lugar que ocupa el bulto de azúcar en la fila. |
+| *GetPackPosition()* | Aplica los desplazamientos de cada posición a *Pack1_Approach*. En las capas pares refleja las filas en Y. En las posiciones P4 y P5 gira la pinza 90° con *RelTool*. |
+| *InicializarHMI()* | Limpia las órdenes, prepara la primera capa, configura las interrupciones de pausa y paro y deja la HMI en *LISTO*. |
+| *EsperarInicio()* | Atiende *Ir a Home* mientras espera. Sale de la espera al recibir *Iniciar* o *Reset conteo*. |
+| *ActualizarHMI()* | Marca la posición ocupada entre P1 y P5 e incrementa *bultos_estiba* y *bultos_total*. |
+| *LimpiarCapaHMI()* | Desmarca las cinco posiciones y actualiza *bCapaPar* según el número de capa. |
+| *RevisarPausaStop()* | Atiende *Detener* al volver al bucle principal. Cambia el estado a *DETENIDO*, lleva el robot a *HomeOff* y llama a *EsperarInicio()*. |
+| *ResetProduccion()* | Lleva el robot a *HomeOff*. Si hay una estiba, la libera y espera su salida. Pone en cero los contadores de capa, bultos y estibas y el tiempo de ciclo. Deja P1 como siguiente posición y espera otra estiba. |
+
+La pausa y el paro se atienden mediante interrupciones. Así, el operario puede pausar el movimiento antes de que termine la descarga.
+
+| Interrupción | Activación y reanudación |
+| --- | --- |
+| *trPausa* | *IPers* detecta cambios en *bHMI_Pausa*. Cuando pasa a *TRUE*, la rutina guarda el estado anterior, ejecuta *StopMove* y muestra *PAUSA*. Al pulsar *Iniciar*, recupera el estado y reanuda la trayectoria con *StartMove*. |
+| *trParo* | Cuando *DO_HMI_Paro* pasa a 1, *ISignalDO* activa la rutina. Esta ejecuta *StopMove*, muestra *PARO* y detiene el programa con *Stop*. Al reanudar la ejecución con *Play*, ejecuta *StartMove* y vuelve a *RUN*. |
 
 ##### Señales digitales del controlador
 
-Para la ejecución de la rutina se utilizaron las señales que se muestran a continuación.
-
 | Tipo | Señal | Uso en *RAPID* |
 | --- | --- | --- |
-| DI | *PalletIn* | *WaitDI* espera un 1 para iniciar la estiba y un 0 después de liberarla. |
-| DI | *LocalStart* | *WaitDI* espera la llegada de un bulto de azúcar antes de cada recogida. |
+| DI | *PalletIn* | En 1 indica que la estiba está en posición. Tras liberarla, *WaitDI* espera el valor 0 para confirmar su salida. |
+| DI | *LocalStart* | En 1 indica que hay un bulto de azúcar en el punto de recogida. |
 | DI | *DI_GripperSensor* | Detiene la búsqueda lineal al detectar el bulto de azúcar. |
-| DO | *LocalReset* | Pulso de 0,3 s al iniciar *main()* en el controlador virtual. |
-| DO | *PackPicked* | Pulso tras elevar la carga hasta la altura de transporte. |
+| DO | *LocalReset* | Pulso de 0,3 s que habilita el avance de ambas bandas al iniciar *main()*. |
+| DO | *StartRoutine* | Pulso inicial de 0,3 s que activa *New_pallet* y *NewSugarPack* en *Conveyors*. |
+| DO | *PackPicked* | Reactiva la banda de bultos tras elevar la carga hasta la altura de transporte. |
 | DO | *Pack_Release* | Pulso de 0,3 s en la posición de descarga. |
-| DO | *NextPallet* | Pulso de 0,3 s después de completar la última capa y volver a *HomeOff*. |
+| DO | *NextPallet* | Pulso de 0,3 s que libera la estiba al completar la última capa o al reiniciar la producción con una estiba presente. |
+| DO | *DO_HMI_Paro* | Activa la interrupción *trParo* desde el botón *Paro* de la HMI. |
 
 ### Cálculo de los offsets a partir de una posición enseñada
 
