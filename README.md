@@ -9,7 +9,7 @@ Autores
 - *Juan Angelo Chaves Umbarila*
 - *Gloria Elizabeth Hernandez Ortega*
 
-### [Video de demostracion](https://www.youtube.com/watch?v=qpkGmrQUAAM)
+### [Video Funcionamiento Celda Robotizada](https://www.youtube.com/watch?v=qpkGmrQUAAM)
 
 ## Problema
 
