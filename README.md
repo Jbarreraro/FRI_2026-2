@@ -11,6 +11,8 @@ Autores
 
 ### [Video Funcionamiento Celda Robotizada](https://www.youtube.com/watch?v=qpkGmrQUAAM)
 
+### El codigo fuente de los modulos desarrollados en RAPPID se encuentra en la siguiente ruta: 
+
 ## Problema
 
 En el paletizado manual, levantar y acomodar repetidamente bultos de azúcar de 50 kg expone al operario a lesiones por sobreesfuerzo y puede limitar el ritmo de la línea. El Reto 5 consiste en diseñar, alistar y simular en *RobotStudio* una celda que reciba los bultos de una banda, los apile sin interferencias y dé salida a la estiba completa de forma automática.
