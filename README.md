@@ -11,11 +11,26 @@ Autores
 
 ## Problema
 
-La celda debe organizar 30 bultos de azúcar de 600 × 400 × 200 mm sobre una estiba de 1200 × 1000 mm, en seis capas de cinco unidades. El reto consiste en alternar la distribución entre capas, evitar interferencias durante la descarga y coordinar la llegada de cada bulto de azúcar con el movimiento del robot.
+En el paletizado manual, levantar y acomodar repetidamente bultos de azúcar de 50 kg expone al operario a lesiones por sobreesfuerzo y puede limitar el ritmo de la línea. El Reto 5 consiste en diseñar, alistar y simular en *RobotStudio* una celda que reciba los bultos de una banda, los apile sin interferencias y dé salida a la estiba completa de forma automática.
+
+Cada bulto de azúcar mide 600 × 400 × 200 mm. Sobre una estiba de 1200 × 1000 mm caben cinco bultos por capa. El operario configura en la HMI hasta seis capas, para un total de 30 bultos, 1500 kg de azúcar y 1200 mm de altura sin contar la estiba.
+
+### Patrón de estiba trabado
+
+En las capas impares (1, 3 y 5), el robot coloca primero tres bultos longitudinales (P1, P2 y P3 a 0°) y luego dos transversales (P4 y P5 a 90°). En las capas pares (2, 4 y 6), *RAPID* activa *bCapaPar* e intercambia la ubicación de las dos filas. Así, las juntas quedan desplazadas de una capa a la siguiente y la carga se mantiene más estable durante el traslado en montacargas o por carretera.
 
 ## Solución propuesta
 
-La [celda simulada en *RobotStudio*][station] utiliza un *ABB IRB 460* con una pinza de dos mordazas y dos transportadores de rodillos. Los *Smart Components* gestionan la alimentación, el agarre y la salida de la carga. El programa en *RAPID* calcula las 30 posiciones de paletizado a partir de un único punto enseñado sobre la estiba.
+En la [celda simulada en *RobotStudio*][station], el controlador virtual *IRC5* coordina el movimiento del *ABB IRB 460* con dos transportadores de rodillos perpendiculares.
+
+| Subsistema | Función en la celda |
+| --- | --- |
+| Manipulación | El robot sujeta cada bulto de azúcar por los costados con una pinza de dos mordazas y lo traslada desde la banda hasta la estiba. |
+| Transporte y detección | Los *Smart Components* controlan las bandas de forma independiente. Un sensor lineal detiene cada bulto en el punto de recogida y avisa al controlador. La otra banda posiciona la estiba vacía y la retira al completar las capas programadas. |
+| Control en *RAPID* | El controlador intercambia señales digitales con los *Smart Components*. A partir de un único punto enseñado sobre la estiba, *GetPackPosition()* calcula las 30 posiciones, el giro de la pinza y la altura de cada capa. |
+| Supervisión y seguridad | Desde la HMI desarrollada en *ScreenMaker* para el *FlexPendant*, el operario configura las capas, consulta los conteos, inicia, pausa o detiene el ciclo y ordena el retorno a *Home*. El diseño del cerramiento perimetral toma como referencia las normas ISO 10218-1 e ISO 10218-2. |
+
+La propuesta mecánica contempla un pedestal de 240 mm y una pinza con horquillas inferiores y prensador superior. Las horquillas pasan entre los rodillos para sostener el bulto sin rasgar el empaque. La estación simulada utiliza la pinza de dos mordazas descrita en la tabla y sitúa la base del robot a 800 mm del suelo.
 
 <p align="center">
   <img src="Imagenes/Celda_Isometrico.png" alt="Vista isométrica del robot entre las dos bandas con una sola capa sobre la estiba" width="900"><br>
@@ -24,21 +39,57 @@ La [celda simulada en *RobotStudio*][station] utiliza un *ABB IRB 460* con una p
 
 ### Selección del robot
 
-### Alistamiento de la celda
+Se seleccionó el *ABB IRB 460-110/2.40*, un paletizador de cuatro ejes con mecanismo de paralelogramo cerrado y una repetibilidad de ±0,20 mm según la norma ISO 9283.
 
-1. Abrir la [estación de *RobotStudio*][station] y conectar el controlador virtual *IRB460_110_240*.
-2. Verificar la herramienta *Gripper* y los sistemas de referencia *Conveyor_Bultos* y *Conveyor_Pallets* definidos en [*CalibData.mod*][calib]. En ambos sistemas, el eje Z positivo apunta hacia abajo.
-3. Verificar en [*Module1.mod*][rapid] que *TotalLayers* esté configurado en 6 para el ciclo completo. Comprobar que las zonas de recogida y paletizado estén libres. Al reiniciar la celda, un pulso de *MainReset* habilita el avance de ambas bandas.
-4. Iniciar la simulación con *Play* y dar un pulso de *MainStart* para generar la primera estiba y el primer bulto de azúcar.
+| Modelo ABB | Ejes | Carga útil | Alcance | Repetibilidad | Criterio de selección |
+| --- | ---: | ---: | ---: | ---: | --- |
+| *IRB 460-110/2.40* | 4 | 110 kg | 2,40 m | ±0,20 mm | Ofrece la capacidad de carga requerida, alta velocidad de paletizado y un tamaño compacto. |
+| *IRB 660-180/3.15* | 4 | 180 kg | 3,15 m | ±0,05 mm | Su radio de giro y el espacio que ocupa son excesivos para una estiba de 1,2 m. |
+| *IRB 6700-150/3.20* | 6 | 150 kg | 3,20 m | ±0,05 mm | Los dos ejes adicionales son innecesarios para el paletizado en plano y el consumo es mayor. |
 
-### Layout de la celda
+La zona muerta interior del *IRB 460* tiene un radio aproximado de 742 mm. La muñeca admite giros de ±300°, suficientes para alternar entre 0° y 90° sin reconfigurar el robot.
 
-La base del robot está a 800 mm del suelo, entre dos bandas perpendiculares. En el sistema de referencia global, la banda de bultos de azúcar (*Pack*) avanza en +X hasta el punto de recogida. La banda de estibas (*Pallet_conveyor*) avanza en +Y hasta el punto de paletizado y luego hacia la salida. El cerramiento delimita el área de trabajo y deja libres los pasos de entrada y salida.
+##### Verificación de la carga útil
+
+La masa estimada de la pinza, incluidos el acople y los actuadores, está entre 10 y 20 kg. Para dimensionar la carga se tomó el valor superior y se aplicó un factor de seguridad de 1,25 por el desplazamiento del azúcar dentro del bulto durante los arranques y frenados.
+
+| Magnitud | Cálculo | Resultado |
+| --- | --- | ---: |
+| Carga estática en la brida | 50 kg del bulto + 20 kg de la pinza | 70 kg |
+| Carga de diseño | 70 kg × 1,25 | 87,5 kg |
+| Margen frente a la capacidad nominal | 110 kg − 87,5 kg | 22,5 kg |
+| Porcentaje de capacidad disponible | 22,5 kg ÷ 110 kg × 100 | 20,45 % |
+
+El margen se calculó con la capacidad nominal del robot. Para verificar la carga admisible en el diagrama del fabricante también se debe considerar la distancia del centro de gravedad del conjunto a la brida y la extensión del brazo durante el traslado.
+
+### Diseño de planta y alistamiento de la celda
+
+##### Layout de la celda
+
+El robot se ubica entre las dos bandas perpendiculares. En el sistema de referencia global, la banda de bultos de azúcar (*Pack*) avanza en +X hasta el punto de recogida. La banda de estibas (*Pallet_conveyor*) avanza en +Y hasta el punto de paletizado y luego hacia la salida. El cerramiento delimita el área de trabajo y deja libres los pasos de entrada y salida.
 
 <p align="center">
   <img src="Imagenes/Planta_Superior.png" alt="Vista superior del robot, el cerramiento y las dos bandas perpendiculares" width="600"><br>
   <em>Figura 2. Distribución en planta de la celda. La banda de bultos de azúcar aparece en vertical y la de estibas en horizontal.</em>
 </p>
+
+##### Sistemas de coordenadas de trabajo
+
+En [*CalibData.mod*][calib] se definió un objeto de trabajo (*wobjdata*) para cada banda. Si cambia la ubicación de una banda, se puede recalibrar su sistema de referencia sin volver a enseñar los puntos programados en coordenadas locales.
+
+| Objeto de trabajo | Origen X (mm) | Origen Y (mm) | Origen Z (mm) | Función |
+| --- | ---: | ---: | ---: | --- |
+| *Conveyor_Bultos* | 1000,43 | −650 | 300 | Define el punto de recogida al final de la banda, donde el sensor detiene el bulto de azúcar. |
+| *Conveyor_Pallets* | 2250 | −1500 | 200 | Sirve de referencia para calcular las posiciones P1 a P5 y la altura de descarga de cada capa. |
+
+En ambos casos, el cuaternión del marco de usuario es [0, −0.707107, 0.707107, 0], por lo que el eje Z positivo apunta hacia abajo. El marco del objeto conserva esa orientación respecto al de usuario, con cuaternión [1, 0, 0, 0].
+
+##### Alistamiento de la celda
+
+1. Abrir la [estación de *RobotStudio*][station] y conectar el controlador virtual *IRB460_110_240*.
+2. Verificar la herramienta *Gripper* y los sistemas de referencia *Conveyor_Bultos* y *Conveyor_Pallets* definidos en [*CalibData.mod*][calib].
+3. Verificar en [*Module1.mod*][rapid] que *TotalLayers* esté configurado en 6 para el ciclo completo. Comprobar que las zonas de recogida y paletizado estén libres. Al reiniciar la celda, un pulso de *MainReset* habilita el avance de ambas bandas.
+4. Iniciar la simulación con *Play* y dar un pulso de *MainStart* para generar la primera estiba y el primer bulto de azúcar.
 
 ### Diseño de la herramienta
 
