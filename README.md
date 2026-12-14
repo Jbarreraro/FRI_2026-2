@@ -190,7 +190,7 @@ En *Station Logic*, los *Smart Components* informan al controlador cuándo hay u
   <em>Figura 8. Fin del ciclo de paletizado con 30 bultos de azúcar distribuidos en seis capas.</em>
 </p>
 
-### Descripción del código *RAPID* y funciones auxiliares - Modulos completos: 
+### Descripción del código *RAPID* y funciones auxiliares - [Modulos completos](ModulosRapid) 
 
 En el [pack&Go de la celda](Paletizado_FRI_2026_BARCHAHER_V4.rspag), *Module1.mod* controla la secuencia de paletizado y *HMI_Datos.mod* declara las variables persistentes que el robot comparte con la HMI. El operario define el número de capas en *N_capas*. Cada capa contiene cinco bultos de azúcar.
 
