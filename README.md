@@ -251,3 +251,145 @@ Los promedios incluyen todas las operaciones consideradas en cada proceso. El ci
 [station]: Paletizado_FRI_2026_BARCHAHER/Station/Paletizado_FRI_2026_BARCHAHER.rsstnx
 [rapid]: Paletizado_FRI_2026_BARCHAHER/Controller%20Data/IRB460_110_240/RAPID/TASK1/PROGMOD/Module1.mod
 [calib]: Paletizado_FRI_2026_BARCHAHER/Controller%20Data/IRB460_110_240/RAPID/TASK1/PROGMOD/CalibData.mod
+
+
+
+## Diagramas de flujo y descripción de la interfaz HMI
+
+---
+
+## 1. Diagramas de flujo
+
+La lógica de la celda se documenta en tres diagramas:
+
+1. **Diagrama general de la celda:** muestra cómo se coordinan las bandas, los sensores, el robot y la HMI.
+2. **Diagrama del robot:** el programa principal (`main`) del módulo `Module1`.
+3. **Subrutinas del robot:** el detalle de la toma, la colocación, la pausa/detención y el paro.
+
+El ciclo se organiza en **tres lazos anidados**:
+
+| Lazo | Se repite | Termina cuando |
+|---|---|---|
+| Bulto | Por cada bulto: tomar, calcular destino, dejar | Se completan los 5 bultos de la capa |
+| Capa | Por cada capa de la estiba | Se completan las `N_capas` configuradas en la HMI |
+| Estiba | Por cada estiba | Se pulsa Detener en la HMI |
+
+### 1.1 Diagrama de flujo general de la celda
+
+![Diagrama general](Imagenes/Diagrama_general.png)
+
+**Descripción de los pasos**
+
+| Paso | Qué ocurre | Señal / variable |
+|---|---|---|
+| 1 | El operario ajusta el número de capas por estiba (1 a 6) y pulsa **Iniciar** en la HMI | `N_capas`, `bHMI_Start` |
+| 2 | El robot se ubica en su posición de reposo (Home) | — |
+| 3 | El programa espera a que haya una estiba vacía en la zona de llenado. Si no la hay, la banda de estibas la trae | `PalletIn = 1` |
+| 4 | El programa espera a que llegue un bulto al final de la banda. El sensor detiene la banda mientras el robot lo toma | `LocalStart = 1` |
+| 5 | **Toma (pick):** el robot baja con una búsqueda lineal (`SearchL`) hasta que el sensor de la garra detecta el bulto | `DI_GripperSensor` |
+| 6 | La garra sujeta el bulto (Attacher) y el robot sube a la altura de transporte, calculada según la capa para no chocar con la pila | `PackPicked` |
+| 7 | Calcula la posición de destino: capa, posición P1 a P5, patrón espejado en capas pares y giro de 90° en P4 y P5 | `capa_actual`, `bulto_actual` |
+| 8 | **Entrega (place):** baja a velocidad reducida, suelta el bulto (Detacher) y sube | `Pack_Release` |
+| 9 | Actualiza la HMI: posición en verde, bultos, total, tiempo de ciclo y siguiente posición | `bP1…bP5`, `bultos_estiba`, `bultos_total`, `tiempo_ciclo`, `siguiente_pos` |
+| 10 | Revisa si el operario pidió **Pausa** o **Detener**. Se revisa en este punto, con el bulto ya soltado, para no detener el robot con carga a mitad de trayectoria | `bHMI_Pausa`, `bHMI_Stop` |
+| 11 | ¿Capa completa (5 bultos)? Si no, vuelve al paso 4 (**lazo bulto**) | `bulto_actual` |
+| 12 | ¿Estiba completa? Si no, pasa a la siguiente capa y vuelve al paso 4 (**lazo capa**). Las posiciones vuelven a gris y se indica si la capa es par | `capa_actual`, `bCapaPar` |
+| 13 | Estiba completa: el robot va a Home y envía un pulso para que la banda saque la estiba llena. Espera a que salga | `NextPallet`, `PalletIn = 0` |
+| 14 | Suma una estiba al contador, reinicia la capa y vuelve al paso 3 (**lazo estiba**) | `estibas` |
+| Paro | En cualquier momento, el botón **Paro** activa una interrupción que detiene el robot al instante | `DO_HMI_Paro` |
+
+### 1.2 Diagrama de flujo del robot (`main`)
+
+![Diagrama del robot](Imagenes/Diagrama_robot.png)
+
+**Descripción**
+
+- **Inicio:** `main` envía un pulso de `LocalReset` (reinicia la lógica de las bandas), ejecuta `InicializarHMI` (pone las órdenes en FALSE, las posiciones en gris, conecta la interrupción del paro y deja el estado en LISTO) y lleva el robot a Home.
+- **EsperarInicio:** el programa queda a la espera del botón Iniciar. Mientras espera atiende **Ir a Home** y **Reset conteo**.
+- **Lazo de estiba (`WHILE TRUE`):** espera la estiba (`PalletIn`), valida que `N_capas` esté entre 1 y 6 y reinicia capa y bulto.
+- **Lazo de capa (`capa_actual <= N_capas`)** y **lazo de bulto (`bulto_actual < 5`):** por cada bulto espera `LocalStart`, arranca el reloj, calcula alturas (`CalculateHeights`), toma (`Pack_Picking`), coloca (`Palletizing`), detiene el reloj, actualiza la HMI (`ActualizarHMI`) y revisa pausa o detención (`RevisarPausaStop`).
+- **Fin de estiba:** estado CAMBIO ESTIBA, Home, pulso `NextPallet`, espera `PalletIn = 0`, suma la estiba y reinicia la capa.
+
+### 1.3 Subrutinas del robot
+
+![Subrutinas](Imagenes/Subrutinas.png)
+
+| Subrutina | Función | Detalles |
+|---|---|---|
+| `Pack_Picking` | Toma el bulto de la banda | Aproximación a v1000 y v500 con zona `fine`; búsqueda `SearchL` a v100 hasta `DI_GripperSensor`; subida a v300 y v1000; pulso `PackPicked` |
+| `Palletizing` + `GetPackPosition` | Calcula la posición y deja el bulto | Posición = referencia `Pack1_Approach` + desplazamientos de la tabla P1…P5 con `Offs`. Z baja 200 mm por capa. En capa par Y = 400 − Y (espejo). En P4 y P5 gira 90° con `RelTool`. Bajada final a v300 `fine` y pulso `Pack_Release` |
+| `CalculateHeights` | Altura de transporte | Altura de la capa + 500 mm de holgura, con un mínimo de 1600 mm, para pasar por encima de la pila |
+| `RevisarPausaStop` / `EsperarInicio` | Órdenes de la HMI | **Detener:** estado DETENIDO, va a Home y espera Iniciar. **Pausar:** estado PAUSA y espera Iniciar sin moverse. Al reanudar continúa donde iba |
+| `ActualizarHMI` / `LimpiarCapaHMI` | Variables de la pantalla | Marca la posición llena, suma bultos y total; al cambiar de capa pone P1…P5 en gris y actualiza `bCapaPar` |
+| `TRAP trParo` | Paro inmediato | Se dispara cuando `DO_HMI_Paro` pasa a 1. `StopMove` detiene el robot al instante, estado PARO y `Stop`. Con Play continúa (`StartMove`) |
+
+> Las posiciones de la estiba se **calculan** en el programa a partir de una referencia y desplazamientos (`Offs`, `RelTool`), no se enseñan una por una, como pide el enunciado.
+
+---
+
+## 2. Interfaz HMI (ScreenMaker)
+
+### 2.1 Descripción general
+
+La interfaz se desarrolló en **ScreenMaker** (RobotStudio) y se ejecuta en el **FlexPendant** del controlador IRC5 como la aplicación **HMI_R5 App** (menú ABB del FlexPendant). Ocupa **una sola pantalla** dividida en tres zonas.
+
+![Captura de la HMI](Imagenes/HMI_Captura.png)
+*(Insertar aquí la captura de la HMI en funcionamiento.)*
+
+### 2.2 Zonas de la pantalla
+
+**Zona 1 – Estiba actual (izquierda)**
+
+| Elemento | Muestra | Enlace |
+|---|---|---|
+| Rectángulos P4, P5 (arriba, horizontales) y P1, P2, P3 (abajo, verticales) | Gris = posición libre, verde = posición con bulto. Su disposición reproduce el patrón de capa impar del enunciado | `bP1` … `bP5` |
+| Capa | Capa que se está armando | `capa_actual` |
+| Bultos | Bultos colocados en la estiba actual | `bultos_estiba` |
+| LED Capa par | Encendido en capas pares (patrón espejado) | `bCapaPar` |
+| Capas por estiba | **Parámetro configurable** (1 a 6). El operario lo cambia desde el FlexPendant | `N_capas` |
+
+**Zona 2 – Control del ciclo (arriba derecha)**
+
+| Botón | Acción | Implementación |
+|---|---|---|
+| Iniciar | Arranca el ciclo o lo reanuda tras una pausa o detención | Escribe `bHMI_Start = TRUE` |
+| Pausar | El robot termina de soltar el bulto actual y se queda quieto | Escribe `bHMI_Pausa = TRUE` |
+| Detener | El robot termina el bulto actual, va a Home y se detiene (parada controlada) | Escribe `bHMI_Stop = TRUE` |
+| Ir a Home | Lleva el robot a Home (con el ciclo detenido) | Escribe `bHMI_Home = TRUE` |
+| Reset conteo | Pone en cero total, estibas y tiempo de ciclo (pide confirmación) | Escribe `bHMI_Reset = TRUE` |
+| Paro | Detiene el robot **al instante**, sin terminar el movimiento | Pulso de 500 ms en la señal `DO_HMI_Paro`, que dispara una interrupción en RAPID |
+
+**Zona 3 – Señales y contadores (abajo derecha)**
+
+| LED | Señal | Significado |
+|---|---|---|
+| Bulto listo | `LocalStart` | Hay un bulto en el punto de recogida |
+| Banda bultos | `Next_Pack` | Orden a la banda de bultos |
+| Estiba lista | `PalletIn` | Hay una estiba en posición de llenado |
+| Banda estibas | `NextPallet` | Orden para evacuar la estiba llena |
+| Sensor garra | `DI_GripperSensor` | El sensor de la garra detecta el bulto |
+
+| Contador | Variable |
+|---|---|
+| Estado (LISTO, ESPERA ESTIBA, ESPERA BULTO, RUN, PAUSA, DETENIDO, CAMBIO ESTIBA, PARO) | `estado` |
+| Estibas completadas | `estibas` |
+| Siguiente posición | `siguiente_pos` |
+| Tiempo de ciclo del último bulto [s] | `tiempo_ciclo` |
+| Total de bultos paletizados | `bultos_total` |
+
+La pantalla se actualiza después de cada bulto, cuando el programa ejecuta `ActualizarHMI`.
+
+### 2.3 Implementación
+
+- **Variables compartidas:** se declararon como `PERS` en un módulo propio, `HMI_Datos`, separado del programa del robot. Así la HMI y el programa leen y escriben los mismos datos sin mezclar el código.
+- **Órdenes de los botones:** cada botón escribe `TRUE` en su variable mediante el evento *Click* (acción "Escribir un dato de RAPID"), usando una variable de aplicación `vTrue`. El programa la lee en un punto seguro y la regresa a `FALSE`.
+- **Paro:** como debe actuar de inmediato, usa una señal digital (`DO_HMI_Paro`) y una interrupción `ISignalDO` en RAPID. El pulso dura 500 ms (variable de aplicación `vPulso`).
+- **Posiciones P1…P5:** son botones con **varios estados** (`AllowMultipleStates`). El estado False tiene fondo gris y el True fondo verde, y su propiedad `SelectedStateValue` está enlazada a `bP1…bP5`.
+- **LEDs:** control *Led* con la propiedad `Value` enlazada a cada señal.
+- **Etiquetas de valores:** control *TpsLabel* con la propiedad `Text` enlazada a cada variable.
+- **Capas por estiba:** control *NumEditor* enlazado a `N_capas`, con rango 1 a 6 y sin decimales.
+
+
+
+
+
